@@ -21,6 +21,7 @@ a{color:inherit}
 [hidden]{display:none!important}
 .city{font-size:12px;font-weight:700;color:#70757a;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;transform:translate(-50%,-50%);pointer-events:none}
 .city.big{font-size:13px;color:#3c4043}
+.osm{filter:saturate(.8) brightness(1.03)}
 .leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.75)!important;border-radius:8px 0 0 0}
 
 /* ピン */
@@ -204,9 +205,9 @@ function fallbackBase(){
 (function probe(){
   const img=new Image(); let done=false;
   const ok=()=>{if(done)return;done=true;
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'}).addTo(map)};
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,className:'osm',attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>の協力者'}).addTo(map)};
   const ng=()=>{if(done)return;done=true;fallbackBase()};
-  img.onload=ok; img.onerror=ng; setTimeout(ng,4000); img.src='https://a.basemaps.cartocdn.com/rastertiles/voyager/5/28/12.png';
+  img.onload=ok; img.onerror=ng; setTimeout(ng,4000); img.src='https://tile.openstreetmap.org/5/28/12.png';
 })();
 
 function pinSvg(color,off){
